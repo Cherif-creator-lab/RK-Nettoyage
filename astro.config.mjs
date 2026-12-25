@@ -10,7 +10,7 @@ const { PUBLIC_SANITY_PROJECT_ID, PUBLIC_SANITY_DATASET } =
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://rk-nettoyage.fr', // TODO : remplacer par le vrai domaine
+  site: 'https://www.rk-nettoyage.com',
   integrations: [
     sanity({
       projectId: PUBLIC_SANITY_PROJECT_ID,
