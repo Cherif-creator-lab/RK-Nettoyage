@@ -75,9 +75,9 @@ export async function getQuoteFormData() {
       services,
       zones,
       contactEmail: settings?.email,
-      web3formsKey: import.meta.env.PUBLIC_WEB3FORMS_KEY || undefined,
-      formspreeUrl: import.meta.env.PUBLIC_FORMSPREE_URL || undefined,
-      calcomUrl: import.meta.env.PUBLIC_CALCOM_URL || undefined,
+      web3formsKey: import.meta.env.PUBLIC_WEB3FORMS_KEY || process.env.PUBLIC_WEB3FORMS_KEY || undefined,
+      formspreeUrl: import.meta.env.PUBLIC_FORMSPREE_URL || process.env.PUBLIC_FORMSPREE_URL || undefined,
+      calcomUrl: import.meta.env.PUBLIC_CALCOM_URL || process.env.PUBLIC_CALCOM_URL || undefined,
     },
   }
 }
