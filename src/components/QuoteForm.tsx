@@ -99,14 +99,15 @@ export default function QuoteForm({
     const payload = {
       subject,
       from_name: name.trim(),
-      name: name.trim(),
-      clientType,
-      phone: phone.trim(),
-      email: email.trim(),
-      service: serviceLabel,
-      zone: zoneLabel,
-      rendez_vous: rdvSummary,
-      message: message.trim() || 'Aucun détail supplémentaire.',
+      replyto: email.trim(),
+      Nom_du_client: name.trim(),
+      Profil: clientType,
+      Telephone: phone.trim(),
+      Adresse_email: email.trim(),
+      Prestation_demandee: serviceLabel,
+      Ville_intervention: zoneLabel,
+      Creneau_souhaite: rdvSummary,
+      Details_du_besoin: message.trim() || 'Aucun détail supplémentaire.',
     }
 
     // 1. Envoi via Web3Forms si configuré
@@ -156,13 +157,13 @@ export default function QuoteForm({
         `Bonjour,`,
         ``,
         `Je souhaite demander un devis et réserver un créneau :`,
-        `- Nom : ${payload.name} (${payload.clientType})`,
-        `- Téléphone : ${payload.phone}`,
-        `- E-mail : ${payload.email}`,
-        `- Prestation : ${payload.service}`,
-        `- Ville : ${payload.zone}`,
-        `- Créneau souhaité : ${payload.rendez_vous}`,
-        `- Détails : ${payload.message}`,
+        `- Nom : ${payload.Nom_du_client} (${payload.Profil})`,
+        `- Téléphone : ${payload.Telephone}`,
+        `- E-mail : ${payload.Adresse_email}`,
+        `- Prestation : ${payload.Prestation_demandee}`,
+        `- Ville : ${payload.Ville_intervention}`,
+        `- Créneau souhaité : ${payload.Creneau_souhaite}`,
+        `- Détails : ${payload.Details_du_besoin}`,
       ].join('\n')
       window.location.href = `mailto:${contactEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyLines)}`
       setSubmittedInfo({ dateLabel, slot: selectedSlot, serviceLabel, zoneLabel, mode: 'mailto' })
